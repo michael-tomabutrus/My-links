@@ -1,72 +1,336 @@
+
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Accounts | حساباتي</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      background: #000000;
-      padding: 40px;
-      color: white;
-    }
-    h1 {
-      margin-bottom: 10px;
-    }
-    p {
-      margin-bottom: 40px;
-      font-size: 22px;
-    }
-    a {
-      display: inline-block;
-      margin: 15px;
-      padding: 25px;
-      width: 180px;
-      height: 180px;
-      text-decoration: none;
-      background: #0073e6;
-      color: white;
-      border-radius: 15px;
-      font-size: 22px;
-      font-weight: bold;
-      transition: 0.3s;
-      vertical-align: middle;
-      line-height: 1.4;
-    }
-    a:hover {
-      background: #005bb5;
-    }
-    img.logo {
-      width: 200px;
-      margin-bottom: 30px;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17191d">
+<meta name="description" content="Michael Toma Butrus - Founder and CEO of NENKY Aluminum Factory">
+<title>Michael Toma Butrus | NENKY</title>
+
+<style>
+:root {
+  --bg:#111316;
+  --panel:#1b1e23;
+  --silver:#d8dce2;
+  --muted:#969da8;
+  --line:rgba(255,255,255,.11);
+  --accent:#b9c1cc;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% -15%,#424953 0%,transparent 48%),
+    var(--bg);
+  color:#f5f6f8;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  min-height:100vh;
+}
+.page {
+  width:min(100% - 30px,650px);
+  margin:auto;
+  padding:24px 0 45px;
+}
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+.brand {
+  letter-spacing:5px;
+  font-weight:800;
+  font-size:19px;
+  color:var(--silver);
+}
+.brand small {
+  display:block;
+  letter-spacing:3px;
+  font-size:9px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.lang {
+  background:#252a31;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:9px 15px;
+  color:white;
+  cursor:pointer;
+}
+.hero {
+  text-align:center;
+  padding:30px 22px 26px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+  box-shadow:0 20px 60px #0005;
+}
+.photo {
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #c4cbd4;
+  padding:4px;
+  background:#252a31;
+  box-shadow:0 0 35px #b8c1d033;
+}
+.name {
+  font-size:27px;
+  font-weight:750;
+  margin:20px 0 8px;
+  letter-spacing:.2px;
+}
+.role {
+  color:#c2c9d2;
+  font-size:14px;
+  line-height:1.7;
+}
+.location {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+.intro {
+  color:#c4c9d0;
+  font-size:14px;
+  line-height:1.9;
+  max-width:470px;
+  margin:20px auto 0;
+}
+.section-title {
+  color:var(--silver);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin:30px 4px 13px;
+}
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+.btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-decoration:none;
+  padding:16px 10px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:700;
+  transition:.2s;
+  border:1px solid var(--line);
+}
+.btn:active {transform:scale(.97)}
+.call {
+  background:linear-gradient(135deg,#e4e7eb,#aeb7c2);
+  color:#17191d;
+}
+.whatsapp {
+  background:#183d32;
+  color:#e0fff0;
+  border-color:#326b55;
+}
+.email {
+  background:#282d35;
+  color:#f0f2f5;
+}
+.save {
+  background:#282d35;
+  color:#f0f2f5;
+}
+.social-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.social {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  text-decoration:none;
+  color:#e8ebef;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  font-size:14px;
+  transition:.2s;
+}
+.social:hover,.btn:hover {
+  border-color:#aab4c1;
+  transform:translateY(-2px);
+}
+.social-icon {
+  width:31px;
+  height:31px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  background:#343a44;
+  color:#fff;
+  font-size:15px;
+  font-weight:800;
+}
+.footer {
+  text-align:center;
+  color:#777f8a;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:35px;
+}
+[dir="rtl"] {text-align:right}
+[dir="rtl"] .hero,
+[dir="rtl"] .footer {text-align:center}
+[dir="rtl"] .social {flex-direction:row-reverse}
+[dir="rtl"] .section-title {letter-spacing:0}
+@media(max-width:390px) {
+  .name {font-size:23px}
+  .btn {font-size:12px}
+}
+</style>
 </head>
+
 <body>
-  <!-- صورة لوجو -->
-  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Aluminium_symbol.png" alt="Logo" class="logo">
+<main class="page">
 
-  <h1>🌐 My Accounts | حساباتي</h1>
-  <p>Select any account below | اختر أي حساب من الأسفل:</p>
+  <header class="top">
+    <div class="brand">
+      NENKY
+      <small>ALUMINUM FACTORY</small>
+    </div>
+    <button class="lang" onclick="toggleLanguage()" id="langBtn">العربية</button>
+  </header>
 
-  <div class="links">
-    <!-- واتساب -->
-    <a href="https://wa.me/9647504595067" target="_blank">WhatsApp<br>واتساب</a>
-    <!-- ويشات -->
-    <a href="https://u.wechat.com/kKJe3BKQFZW1cDDqA-Ya7ao?s=4" target="_blank">WeChat<br>ويشات</a>
-    <!-- باقي الحسابات -->
-    <a href="https://facebook.com/michael.albaze" target="_blank">Facebook<br>فيسبوك</a>
-    <a href="https://instagram.com/michael.potros" target="_blank">Instagram<br>إنستغرام</a>
-    <a href="https://tiktok.com/@username" target="_blank">TikTok<br>تيك توك</a>
-		    <a href="https://youtube.com/michaeltuma-l6e" target="_blank">YouTube<br>يوتيوب</a>
-  </div>
+  <section class="hero">
+    <img class="photo"
+         src="assets/michael.jpg"
+         alt="Michael Toma Butrus"
+         onerror="this.style.display='none'">
+
+    <h1 class="name" id="name">Michael Toma Butrus</h1>
+
+    <div class="role" id="role">
+      Founder & CEO<br>
+      NENKY Aluminum Factory
+    </div>
+
+    <div class="location" id="location">
+      Zakho, Kurdistan Region, Iraq
+    </div>
+
+    <p class="intro" id="intro">
+      Welcome to my personal profile.
+      Building quality, trust and lasting business relationships.
+    </p>
+  </section>
+
+  <h2 class="section-title" id="contactTitle">GET IN TOUCH</h2>
+
+  <section class="contact">
+    <a class="btn call" href="tel:+9647504595067">
+      ☎ <span id="callText">Call Me</span>
+    </a>
+
+    <a class="btn whatsapp"
+       href="https://wa.me/9647504595067"
+       target="_blank">
+      ◉ WhatsApp
+    </a>
+
+    <a class="btn email"
+       href="mailto:Michael.potros@gmail.com">
+      ✉ <span id="emailText">Email Me</span>
+    </a>
+
+    <a class="btn save" href="contact.vcf" download>
+      ♙ <span id="saveText">Save Contact</span>
+    </a>
+  </section>
+
+  <h2 class="section-title" id="socialTitle">MY SOCIAL ACCOUNTS</h2>
+
+  <section class="social-grid">
+    <a class="social"
+       href="https://u.wechat.com/kKJe3BKQFZW1cDDqA-Ya7ao?s=4"
+       target="_blank">
+      <span class="social-icon">W</span> WeChat
+    </a>
+
+    <a class="social"
+       href="https://facebook.com/michael.albaze"
+       target="_blank">
+      <span class="social-icon">f</span> Facebook
+    </a>
+
+    <a class="social"
+       href="https://instagram.com/michael.potros"
+       target="_blank">
+      <span class="social-icon">◎</span> Instagram
+    </a>
+
+    <a class="social"
+       href="https://youtube.com/michaeltuma-l6e"
+       target="_blank">
+      <span class="social-icon">▶</span> YouTube
+    </a>
+  </section>
+
+  <footer class="footer">
+    © 2026 MICHAEL TOMA BUTRUS · NENKY
+  </footer>
+
+</main>
+
+<script>
+let arabic = false;
+
+function toggleLanguage() {
+  arabic = !arabic;
+
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.documentElement.dir = arabic ? "rtl" : "ltr";
+
+  document.getElementById("langBtn").textContent =
+    arabic ? "English" : "العربية";
+
+  document.getElementById("name").textContent =
+    arabic ? "مايكل توما بطرس" : "Michael Toma Butrus";
+
+  document.getElementById("role").innerHTML =
+    arabic
+    ? "المؤسس والرئيس التنفيذي<br>مصنع ننكي لصناعة الألمنيوم"
+    : "Founder & CEO<br>NENKY Aluminum Factory";
+
+  document.getElementById("location").textContent =
+    arabic ? "زاخو، إقليم كوردستان، العراق"
+           : "Zakho, Kurdistan Region, Iraq";
+
+  document.getElementById("intro").textContent =
+    arabic
+    ? "أهلاً بكم في موقعي الشخصي. أؤمن بالجودة والثقة وبناء علاقات عمل ناجحة ومستدامة."
+    : "Welcome to my personal profile. Building quality, trust and lasting business relationships.";
+
+  document.getElementById("contactTitle").textContent =
+    arabic ? "تواصل معي" : "GET IN TOUCH";
+
+  document.getElementById("callText").textContent =
+    arabic ? "اتصال مباشر" : "Call Me";
+
+  document.getElementById("emailText").textContent =
+    arabic ? "البريد الإلكتروني" : "Email Me";
+
+  document.getElementById("saveText").textContent =
+    arabic ? "احفظ جهة الاتصال" : "Save Contact";
+
+  document.getElementById("socialTitle").textContent =
+    arabic ? "حساباتي الاجتماعية" : "MY SOCIAL ACCOUNTS";
+}
+</script>
 
 </body>
 </html>

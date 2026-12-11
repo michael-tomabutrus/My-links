@@ -176,6 +176,70 @@ body {
   font-size:15px;
   font-weight:800;
 }
+
+/* Factory map - added section */
+.factory-map {
+  margin-top:30px;
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.factory-map-title {
+  color:var(--silver);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin:0 0 12px;
+}
+.factory-address {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0 0 14px;
+}
+.map-frame {
+  width:100%;
+  height:220px;
+  overflow:hidden;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#252a31;
+}
+.map-frame iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.map-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  margin-top:13px;
+  padding:15px 12px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#e4e7eb,#aeb7c2);
+  color:#17191d;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  transition:.2s;
+}
+.map-button:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+.map-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  text-align:center;
+  margin:10px 0 0;
+}
+
 .footer {
   text-align:center;
   color:#777f8a;
@@ -188,9 +252,11 @@ body {
 [dir="rtl"] .footer {text-align:center}
 [dir="rtl"] .social {flex-direction:row-reverse}
 [dir="rtl"] .section-title {letter-spacing:0}
+[dir="rtl"] .factory-map-title {letter-spacing:0}
 @media(max-width:390px) {
   .name {font-size:23px}
   .btn {font-size:12px}
+  .map-frame {height:200px}
 }
 </style>
 </head>
@@ -208,7 +274,7 @@ body {
 
   <section class="hero">
     <img class="photo"
-         src="michael.jpg"
+         src="michael.jpg.PNG"
          alt="Michael Toma Butrus"
          onerror="this.style.display='none'">
 
@@ -280,6 +346,42 @@ body {
     </a>
   </section>
 
+  <!-- NENKY Factory Location -->
+  <section class="factory-map">
+
+    <h2 class="factory-map-title" id="mapTitle">
+      FACTORY LOCATION
+    </h2>
+
+    <p class="factory-address" id="mapAddress">
+      NENKY Aluminum Factory<br>
+      Zakho, Kurdistan Region, Iraq
+    </p>
+
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps?q=NENKY%20Aluminum%20Factory%2C%20Zakho%2C%20Iraq&output=embed"
+        title="NENKY Aluminum Factory Location"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <a class="map-button"
+       href="https://maps.app.goo.gl/QCzcArbMvj7fg9Gt5?g_st=ic"
+       target="_blank"
+       rel="noopener"
+       id="mapButton">
+      📍 <span id="mapButtonText">Get Directions to NENKY Factory</span>
+    </a>
+
+    <p class="map-note" id="mapNote">
+      Open Google Maps to see the exact factory location and get directions.
+    </p>
+
+  </section>
+
   <footer class="footer">
     © 2026 MICHAEL TOMA BUTRUS · NENKY
   </footer>
@@ -303,7 +405,7 @@ function toggleLanguage() {
 
   document.getElementById("role").innerHTML =
     arabic
-    ? "المؤسس والرئيس التنفيذي<br>مصنع ننكي لصناعة الألمنيوم"
+    ? "المؤسس والرئيس التنفيذي<br>لمصنع ننكي لصناعة مقاطع الألمنيوم"
     : "Founder & CEO<br>NENKY Aluminum Factory";
 
   document.getElementById("location").textContent =
@@ -329,6 +431,23 @@ function toggleLanguage() {
 
   document.getElementById("socialTitle").textContent =
     arabic ? "حساباتي الاجتماعية" : "MY SOCIAL ACCOUNTS";
+
+  document.getElementById("mapTitle").textContent =
+    arabic ? "موقع المصنع" : "FACTORY LOCATION";
+
+  document.getElementById("mapAddress").innerHTML =
+    arabic
+    ? "مصنع ننكي لصناعة الألمنيوم<br>زاخو، إقليم كوردستان، العراق"
+    : "NENKY Aluminum Factory<br>Zakho, Kurdistan Region, Iraq";
+
+  document.getElementById("mapButtonText").textContent =
+    arabic ? "احصل على الاتجاهات إلى مصنع ننكي"
+           : "Get Directions to NENKY Factory";
+
+  document.getElementById("mapNote").textContent =
+    arabic
+    ? "افتح خرائط Google لمشاهدة موقع المصنع المحدد والحصول على الاتجاهات."
+    : "Open Google Maps to see the exact factory location and get directions.";
 }
 </script>
 
